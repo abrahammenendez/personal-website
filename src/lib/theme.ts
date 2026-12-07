@@ -59,13 +59,33 @@ export function getServerScheme(): Scheme {
   return 'light'
 }
 
-/** Storing an explicit preference also ends the OS live-following above. */
-export function toggleScheme(): void {
+/**
+ * Storing an explicit preference also ends the OS live-following above.
+ * `origin` is where the reveal in styles.css grows from.
+ */
+export function toggleScheme(origin: HTMLElement): void {
   const root = document.documentElement
   const next: Scheme = root.classList.contains('dark') ? 'light' : 'dark'
 
-  root.classList.remove('light', 'dark')
-  root.classList.add(next)
+  const box = origin.getBoundingClientRect()
+  const x = box.left + box.width / 2
+  const y = box.top + box.height / 2
+  // The farthest viewport corner, so the finished circle covers the whole page.
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  root.style.setProperty('--theme-reveal-x', `${x}px`)
+  root.style.setProperty('--theme-reveal-y', `${y}px`)
+  root.style.setProperty('--theme-reveal-radius', `${radius}px`)
+
+  const apply = () => {
+    root.classList.remove('light', 'dark')
+    root.classList.add(next)
+  }
+
+  if (document.startViewTransition) {
+    document.startViewTransition(apply)
+  } else {
+    apply()
+  }
 
   try {
     localStorage.setItem(THEME_STORAGE_KEY, next)

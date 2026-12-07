@@ -122,6 +122,20 @@
   --ring: oklch(0.556 0.004 100);
 }
 
+/* Registered so the reveal below can animate it: an unregistered custom
+ * property only flips between its start and end values. */
+@property --theme-reveal-size {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-reveal {
+  to {
+    --theme-reveal-size: calc(var(--theme-reveal-radius) + var(--theme-reveal-feather));
+  }
+}
+
 /* Must stay inside `@layer base`: an unlayered rule always beats a layered one
  * regardless of specificity, so moving `body` out of this block would silently
  * kill the `bg-background` utility that is meant to win. */
@@ -137,5 +151,27 @@
   }
   a {
     @apply cursor-pointer no-underline hover:underline;
+  }
+
+  /* The theme toggle reveals the new scheme as a soft-edged circle that grows
+   * out of the button, from the coordinates `toggleScheme` sets. With reduced
+   * motion the browser's default crossfade stays. */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) {
+      animation: none;
+    }
+    ::view-transition-new(root) {
+      --theme-reveal-feather: 120px;
+      mask-image: radial-gradient(
+        circle at var(--theme-reveal-x) var(--theme-reveal-y),
+        #000 calc(var(--theme-reveal-size) - var(--theme-reveal-feather)),
+        transparent var(--theme-reveal-size)
+      );
+      animation: theme-reveal 800ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
   }
 }
