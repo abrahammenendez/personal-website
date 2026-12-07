@@ -8,7 +8,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggleScheme}
+      onClick={(event) => toggleScheme(event.currentTarget)}
       aria-label="Toggle color scheme"
       title="Toggle color scheme"
       className="cursor-pointer bg-transparent text-2xl leading-none"
