@@ -67,31 +67,31 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Every neutral is warm: chroma 0.004 at hue 100 rather than a dead 0 0. The
+/* Every neutral is cool: chroma 0.002 at hue 286 rather than a dead 0 0. The
  * lightness in each oklch() is what sets the contrast ratios, so anything that
  * moves it needs those rechecked. */
 :root {
   color-scheme: light;
 
-  --background: oklch(0.982 0.005 100);
-  --foreground: oklch(0.2178 0.004 100);
-  --card: oklch(0.995 0.004 100);
-  --card-foreground: oklch(0.2178 0.004 100);
-  --popover: oklch(0.995 0.004 100);
-  --popover-foreground: oklch(0.2178 0.004 100);
-  --primary: oklch(0.205 0.004 100);
-  --primary-foreground: oklch(0.985 0.004 100);
-  --secondary: oklch(0.952 0.004 100);
-  --secondary-foreground: oklch(0.205 0.004 100);
-  --muted: oklch(0.952 0.004 100);
-  /* APCA Lc 82. Lightening past ~0.50 drops under Lc 75, the body-text floor. */
-  --muted-foreground: oklch(0.45 0.004 100);
-  --accent: oklch(0.952 0.004 100);
-  --accent-foreground: oklch(0.205 0.004 100);
+  --background: oklch(0.976 0.002 286);
+  --foreground: oklch(0.129 0.002 286);
+  --card: oklch(0.989 0.002 286);
+  --card-foreground: oklch(0.129 0.002 286);
+  --popover: oklch(0.989 0.002 286);
+  --popover-foreground: oklch(0.129 0.002 286);
+  --primary: oklch(0.129 0.002 286);
+  --primary-foreground: oklch(0.985 0.002 286);
+  --secondary: oklch(0.946 0.002 286);
+  --secondary-foreground: oklch(0.129 0.002 286);
+  --muted: oklch(0.946 0.002 286);
+  /* APCA Lc 81. Lightening past ~0.50 drops under Lc 75, the body-text floor. */
+  --muted-foreground: oklch(0.45 0.002 286);
+  --accent: oklch(0.946 0.002 286);
+  --accent-foreground: oklch(0.129 0.002 286);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0.004 100);
-  --input: oklch(0.922 0.004 100);
-  --ring: oklch(0.708 0.004 100);
+  --border: oklch(0.916 0.002 286);
+  --input: oklch(0.916 0.002 286);
+  --ring: oklch(0.708 0.002 286);
   --radius: 0.625rem;
 }
 
@@ -101,25 +101,25 @@
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.2645 0.004 100);
-  --foreground: oklch(0.9612 0.004 100);
-  --card: oklch(0.3245 0.004 100);
-  --card-foreground: oklch(0.9612 0.004 100);
-  --popover: oklch(0.3245 0.004 100);
-  --popover-foreground: oklch(0.9612 0.004 100);
-  --primary: oklch(0.922 0.004 100);
-  --primary-foreground: oklch(0.205 0.004 100);
-  --secondary: oklch(0.3885 0.004 100);
-  --secondary-foreground: oklch(0.9612 0.004 100);
-  --muted: oklch(0.3885 0.004 100);
-  /* APCA Lc 72. Tuned on Lc, not the WCAG ratio, which flatters light-on-dark. */
-  --muted-foreground: oklch(0.84 0.004 100);
-  --accent: oklch(0.3885 0.004 100);
-  --accent-foreground: oklch(0.9612 0.004 100);
+  --background: oklch(0.196 0.002 286);
+  --foreground: oklch(0.933 0.002 286);
+  --card: oklch(0.256 0.002 286);
+  --card-foreground: oklch(0.933 0.002 286);
+  --popover: oklch(0.256 0.002 286);
+  --popover-foreground: oklch(0.933 0.002 286);
+  --primary: oklch(0.922 0.002 286);
+  --primary-foreground: oklch(0.196 0.002 286);
+  --secondary: oklch(0.32 0.002 286);
+  --secondary-foreground: oklch(0.933 0.002 286);
+  --muted: oklch(0.32 0.002 286);
+  /* APCA Lc 74. Tuned on Lc, not the WCAG ratio, which flatters light-on-dark. */
+  --muted-foreground: oklch(0.84 0.002 286);
+  --accent: oklch(0.32 0.002 286);
+  --accent-foreground: oklch(0.933 0.002 286);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0.004 100);
+  --ring: oklch(0.556 0.002 286);
 }
 
 /* Registered so the reveal below can animate it: an unregistered custom
