@@ -13,6 +13,10 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --user 1001
+    env:
+      # The container resolves localhost to ::1 first, so vite preview listens
+      # on IPv6 while the prerender crawler fetches 127.0.0.1.
+      NODE_OPTIONS: --dns-result-order=ipv4first
     defaults:
       run:
         shell: bash
