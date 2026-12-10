@@ -19,7 +19,6 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
       { name: 'author', content: SITE.name },
-      { name: 'theme-color', content: SITE.themeColor },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: SITE.name },
       { property: 'og:locale', content: SITE.ogLocale },

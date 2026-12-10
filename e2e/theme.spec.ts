@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { THEME_COLORS } from '@/lib/theme'
 
 test.describe('colour scheme', () => {
   test('follows the OS preference when nothing has been chosen', async ({ page }) => {
@@ -30,6 +31,17 @@ test.describe('colour scheme', () => {
 
     await page.reload()
     await expect(html).toHaveClass(/light/)
+  })
+
+  test('sets the browser theme colour to the active scheme', async ({ page }) => {
+    const themeColor = page.locator('meta[name="theme-color"]')
+
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/')
+    await expect(themeColor).toHaveAttribute('content', THEME_COLORS.dark)
+
+    await page.getByRole('button', { name: /toggle color scheme/i }).click()
+    await expect(themeColor).toHaveAttribute('content', THEME_COLORS.light)
   })
 
   test('ships both toggle glyphs, so the prerendered HTML guesses no scheme', async ({ page }) => {
