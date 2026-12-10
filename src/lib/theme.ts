@@ -2,18 +2,26 @@ export type Scheme = 'light' | 'dark'
 
 export const THEME_STORAGE_KEY = 'userColorSchemePreference'
 
+/** Each scheme's `--background` from styles.css, for the browser's `theme-color`. */
+export const THEME_COLORS: Record<Scheme, string> = { light: '#f7f7f8', dark: '#151516' }
+
 /**
- * Puts the resolved `light`/`dark` class on `<html>` before first paint.
- * Serialised to a string because it has to run before any bundle loads; the
- * `change` listener survives `ScriptOnce` removing the `<script>` element,
- * since the closure is what holds it.
+ * Puts the resolved `light`/`dark` class on `<html>`, and the matching
+ * `theme-color`, before first paint. Serialised to a string because it has to
+ * run before any bundle loads; the `change` listener survives `ScriptOnce`
+ * removing the `<script>` element, since the closure is what holds it.
  */
-export const THEME_INIT_SCRIPT = `(${applyStoredOrSystemScheme.toString()})(${JSON.stringify(THEME_STORAGE_KEY)});`
+export const THEME_INIT_SCRIPT = `(${applyStoredOrSystemScheme.toString()})(${JSON.stringify(THEME_STORAGE_KEY)}, ${JSON.stringify(THEME_COLORS)});`
 
 /** An absent storage key means "follow the OS", so there is no third state. */
-function applyStoredOrSystemScheme(storageKey: string) {
+function applyStoredOrSystemScheme(storageKey: string, themeColors: Record<Scheme, string>) {
   try {
     const query = window.matchMedia('(prefers-color-scheme: dark)')
+    // Not in the root `head()`: once this script changed a server-rendered tag,
+    // hydration would add a second one with the server's colour.
+    const themeColor = document.createElement('meta')
+    themeColor.name = 'theme-color'
+    document.head.appendChild(themeColor)
 
     function apply() {
       let stored: string | null = null
@@ -26,6 +34,7 @@ function applyStoredOrSystemScheme(storageKey: string) {
         stored === 'light' || stored === 'dark' ? stored : query.matches ? 'dark' : 'light'
       document.documentElement.classList.remove('light', 'dark')
       document.documentElement.classList.add(scheme)
+      themeColor.content = themeColors[scheme]
     }
 
     apply()
@@ -79,6 +88,7 @@ export function toggleScheme(origin: HTMLElement): void {
   const apply = () => {
     root.classList.remove('light', 'dark')
     root.classList.add(next)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[next])
   }
 
   if (document.startViewTransition) {

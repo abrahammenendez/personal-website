@@ -19,7 +19,6 @@ export const SITE = {
   ogImage: getAbsoluteUrl(OG_IMAGE),
   ogImageWidth: '1200',
   ogImageHeight: '630',
-  themeColor: '#252525',
   twitterHandle: '@abrahamenendez',
   social: {
     linkedin: 'https://www.linkedin.com/in/abraham-menendez',
@@ -50,7 +49,7 @@ export function buildPageTitle(title: string): string {
 
 /**
  * The per-page slice of a route's `head()`. Everything page-invariant
- * (charset, theme-color, og:image, …) lives in `__root.tsx` instead.
+ * (charset, og:image, …) lives in `__root.tsx` instead.
  *
  * Every route must call this, including the home route. TanStack Router
  * de-duplicates `meta` by `name`/`property` across matches but never

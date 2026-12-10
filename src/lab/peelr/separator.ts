@@ -6,7 +6,6 @@ export interface SeparatorEvents {
   onProgress?: (completed: number, total: number) => void
 }
 
-/** The worker owns the ONNX Runtime session, so later tracks reuse it. */
 export class Separator {
   private readonly worker: Worker
   private ready: Promise<unknown> | undefined
