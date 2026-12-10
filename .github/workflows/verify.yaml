@@ -7,6 +7,16 @@ jobs:
   verify:
     name: Lint, typecheck, test, build
     runs-on: ubuntu-latest
+    # Ships the browsers and their system packages, so the job never waits on
+    # the Ubuntu apt mirrors. The tag must match @playwright/test in
+    # package-lock.json, and Dependabot does not bump it.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001
+    env:
+      # The container resolves localhost to ::1 first, so vite preview listens
+      # on IPv6 while the prerender crawler fetches 127.0.0.1.
+      NODE_OPTIONS: --dns-result-order=ipv4first
     defaults:
       run:
         shell: bash
@@ -31,8 +41,6 @@ jobs:
         run: npm run test:run
       - name: Build
         run: npm run build
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium webkit
       - name: End-to-end tests
         run: npm run test:e2e
       - name: Upload Playwright report
